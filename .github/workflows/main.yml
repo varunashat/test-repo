@@ -1,0 +1,19 @@
+name: Build Docker image
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code from the repo
+        uses: actions/checkout@v4
+
+      - name: Build the image using the Dockerfile
+        run: docker build -t test-image:latest .
+
+      - name: Show the image that was built
+        run: docker image ls test-image
